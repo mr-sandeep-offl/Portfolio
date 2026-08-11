@@ -17,6 +17,7 @@ import {
   FileText
 } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './components/Icons'
+import emailjs from '@emailjs/browser'
 import Navbar from './components/Navbar'
 import ProjectList from './components/ProjectList'
 import ProjectModal from './components/ProjectModal'
@@ -37,17 +38,53 @@ function App() {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [errorMessage, setErrorMessage] = useState('')
 
-  const handleSubmit = (e) => {
+  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID
+  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return
 
     setIsSubmitting(true)
-    setTimeout(() => {
+    setSubmitted(false)
+    setErrorMessage('')
+
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      const missingKeysMsg =
+        'EmailJS configuration missing. Please set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in your .env.local file.'
+      console.error('EmailJS Configuration Error: Missing environment variables.')
+      setErrorMessage(missingKeysMsg)
       setIsSubmitting(false)
-      setSubmitted(true)
-      setFormData({ name: '', email: '', message: '' })
-    }, 600)
+      return
+    }
+
+    const templateParams = {
+      from_name: formData.name,
+      from_email: formData.email,
+      to_name: 'Sandeep V',
+      message: formData.message,
+    }
+
+    try {
+      const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
+      console.log('EmailJS response status:', response.status, response.text)
+      if (response.status === 200 || response.text === 'OK') {
+        setSubmitted(true)
+        setFormData({ name: '', email: '', message: '' })
+      } else {
+        setErrorMessage(`Email sending failed with status: ${response.status}`)
+      }
+    } catch (error) {
+      console.error('EmailJS error details:', error)
+      const detailedError =
+        error?.text || error?.message || 'Failed to deliver message via EmailJS. Please check credentials and template setup.'
+      setErrorMessage(detailedError)
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   // Hero staggered animation variants
@@ -488,6 +525,27 @@ function App() {
 
             {/* Contact Form */}
             <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
+              {errorMessage && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mb-6 rounded-xl border border-red-200 bg-red-50 p-4 text-xs font-semibold text-red-800 flex items-center justify-between gap-3 shadow-xs"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <X size={18} className="text-red-600 shrink-0" />
+                    <span>{errorMessage}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setErrorMessage('')}
+                    aria-label="Dismiss error"
+                    className="text-slate-400 hover:text-slate-700 transition-colors"
+                  >
+                    <X size={14} />
+                  </button>
+                </motion.div>
+              )}
+
               {submitted && (
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
