@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Globe2, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { navItems } from '../data/portfolioData'
 
@@ -81,42 +81,17 @@ const Navbar = () => {
           })}
         </nav>
 
-        {/* Quick Social & Contact CTA */}
+        {/* Single Contact Icon Button */}
         <div className="flex items-center gap-2">
           <motion.a
-            href="https://github.com/mr-sandeep-offl"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            whileTap={{ scale: 0.9 }}
-            className="rounded-full border border-slate-800 bg-slate-900/80 p-2 text-slate-400 transition hover:border-emerald-400/50 hover:text-emerald-300 hover:bg-slate-800"
-          >
-            <Globe2 size={16} />
-          </motion.a>
-          <motion.a
-            href="https://www.linkedin.com/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            whileTap={{ scale: 0.9 }}
-            className="rounded-full border border-slate-800 bg-slate-900/80 p-2 text-slate-400 transition hover:border-emerald-400/50 hover:text-emerald-300 hover:bg-slate-800"
-          >
-            <Globe2 size={16} />
-          </motion.a>
-          <motion.a
-            href="mailto:ssandeep79154@gmail.com"
-            aria-label="Email"
-            whileTap={{ scale: 0.9 }}
-            className="rounded-full border border-slate-800 bg-slate-900/80 p-2 text-slate-400 transition hover:border-emerald-400/50 hover:text-emerald-300 hover:bg-slate-800"
-          >
-            <Mail size={16} />
-          </motion.a>
-          <motion.a
             href="#contact"
-            whileTap={{ scale: 0.94 }}
-            className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-emerald-300 backdrop-blur-md transition-all hover:bg-emerald-500/20 hover:border-emerald-400 hover:text-emerald-200"
+            aria-label="Contact Me"
+            title="Contact Me"
+            whileHover={{ scale: 1.08 }}
+            whileTap={{ scale: 0.92 }}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 backdrop-blur-md transition-all duration-300 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]"
           >
-            Contact <ArrowUpRight size={14} />
+            <Mail size={18} />
           </motion.a>
         </div>
       </div>
