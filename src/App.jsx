@@ -12,7 +12,9 @@ import {
   CheckCircle2,
   X,
   Sparkles,
-  ChevronRight
+  ChevronRight,
+  ExternalLink,
+  FileText
 } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './components/Icons'
 import Navbar from './components/Navbar'
@@ -360,17 +362,36 @@ function App() {
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {certifications.map((cert) => (
               <motion.div
-                key={cert}
+                key={cert.title}
                 whileHover={{ y: -3 }}
-                className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-300 hover:border-blue-300 hover:shadow-md"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition-all duration-300 hover:border-blue-300 hover:shadow-md"
               >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
-                  <Award size={20} />
+                <div className="flex items-start gap-4">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 border border-blue-100">
+                    <Award size={20} />
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900 leading-snug">{cert.title}</h3>
+                    <p className="text-xs text-slate-500 font-medium mt-1">
+                      {cert.issuer} • {cert.date}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900 leading-snug">{cert}</h3>
-                  <span className="text-xs font-medium text-blue-600 mt-1 inline-block">Verified Credential</span>
-                </div>
+
+                {cert.fileUrl && (
+                  <div className="mt-4 pt-4 border-t border-slate-100 flex items-center justify-end">
+                    <a
+                      href={cert.fileUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 transition-all hover:bg-blue-600 hover:text-white hover:border-blue-600 shadow-2xs"
+                    >
+                      <FileText size={13} />
+                      <span>View Certificate</span>
+                      <ExternalLink size={12} />
+                    </a>
+                  </div>
+                )}
               </motion.div>
             ))}
           </div>

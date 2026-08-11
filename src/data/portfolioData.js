@@ -168,10 +168,30 @@ export const internship = {
 }
 
 export const certifications = [
-  'Java — GUVI | HCL (Dec 2024)',
-  'Programming using Java — Infosys Springboard (Jun 2025)',
-  'Introducing RISE with SAP Methodology for SAP Partners and Customers (Jul 2026)',
-  'Introduction to Cybersecurity — Cisco Networking Academy (Jul 2026)',
+  {
+    title: 'Introducing RISE with SAP Methodology for SAP Partners and Customers',
+    issuer: 'SAP',
+    date: 'Jul 2026',
+    fileUrl: '/SAP_Certificate.pdf',
+  },
+  {
+    title: 'Introduction to Cybersecurity',
+    issuer: 'Cisco Networking Academy',
+    date: 'Jul 2026',
+    fileUrl: '/Cyber Security Certificate.pdf',
+  },
+  {
+    title: 'Programming using Java',
+    issuer: 'Infosys Springboard',
+    date: 'Jun 2025',
+    fileUrl: null,
+  },
+  {
+    title: 'Java Certification',
+    issuer: 'GUVI | HCL',
+    date: 'Dec 2024',
+    fileUrl: null,
+  },
 ]
 
 export const achievements = [
