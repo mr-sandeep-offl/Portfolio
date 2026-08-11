@@ -47,10 +47,14 @@ const Navbar = () => {
         <motion.a
           href="#home"
           whileTap={{ scale: 0.96 }}
-          className="group flex items-center gap-2.5 text-base font-extrabold tracking-widest text-slate-900 uppercase"
+          className="group flex items-center gap-3 text-base font-extrabold tracking-widest text-slate-900 uppercase"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-black text-white shadow-xs group-hover:bg-blue-700 transition-colors">
-            SV
+          <span className="relative flex h-9 w-9 overflow-hidden items-center justify-center rounded-full border-2 border-blue-600 bg-blue-50 shadow-xs group-hover:border-blue-700 group-hover:scale-105 transition-all">
+            <img
+              src="/profile.png"
+              alt="Sandeep V"
+              className="h-full w-full object-cover object-top"
+            />
           </span>
           <span className="font-extrabold text-slate-900 tracking-wider group-hover:text-blue-600 transition-colors">
             SANDEEP V
