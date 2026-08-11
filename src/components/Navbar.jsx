@@ -1,15 +1,16 @@
 import { useEffect, useState } from 'react'
-import { Mail } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
+import { Menu, X } from 'lucide-react'
 import { navItems } from '../data/portfolioData'
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 12)
+      setScrolled(window.scrollY > 20)
 
       const sections = navItems
         .map((item) => document.getElementById(item.id))
@@ -35,66 +36,95 @@ const Navbar = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-300 border-b ${
+      className={`sticky top-0 z-40 transition-all duration-300 border-b ${
         scrolled
-          ? 'border-emerald-900/30 bg-[#030712]/85 backdrop-blur-xl shadow-lg shadow-[#030712]/60'
-          : 'border-slate-800/40 bg-[#030712]/40 backdrop-blur-md'
+          ? 'border-slate-200/80 bg-white/90 backdrop-blur-md shadow-xs'
+          : 'border-transparent bg-slate-50/70 backdrop-blur-xs'
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 lg:px-8">
         {/* Brand Logo */}
         <motion.a
           href="#home"
-          whileTap={{ scale: 0.95 }}
-          className="group flex items-center gap-3 text-sm font-bold tracking-[0.24em] text-white uppercase"
+          whileTap={{ scale: 0.96 }}
+          className="group flex items-center gap-2.5 text-base font-extrabold tracking-widest text-slate-900 uppercase"
         >
-          <span className="flex h-10 w-10 overflow-hidden items-center justify-center rounded-full border border-emerald-400/50 bg-emerald-500/10 shadow-inner group-hover:scale-105 group-hover:border-emerald-400 transition-all">
-            <img src="/profile.png" alt="Sandeep V" className="h-full w-full object-cover object-top" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-xs font-black text-white shadow-xs group-hover:bg-blue-700 transition-colors">
+            SV
           </span>
-          <span className="hidden sm:inline font-semibold text-slate-100 group-hover:text-emerald-300 transition-colors">
-            Sandeep V
+          <span className="font-extrabold text-slate-900 tracking-wider group-hover:text-blue-600 transition-colors">
+            SANDEEP V
           </span>
         </motion.a>
 
-        {/* Navigation Links */}
-        <nav className="hidden items-center gap-7 md:flex">
+        {/* Desktop Navigation Links */}
+        <nav className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const isActive = activeSection === item.id
             return (
-              <motion.a
+              <a
                 key={item.id}
                 href={`#${item.id}`}
-                whileTap={{ scale: 0.92 }}
-                className={`relative text-xs font-semibold uppercase tracking-wider transition-colors duration-200 py-1 ${
-                  isActive ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-100'
+                className={`relative px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors duration-200 ${
+                  isActive ? 'text-blue-600' : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <motion.span
                     layoutId="activeNavIndicator"
-                    className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-blue-600"
                   />
                 )}
-              </motion.a>
+              </a>
             )
           })}
         </nav>
 
-        {/* Single Contact Icon Button */}
-        <div className="flex items-center gap-2">
-          <motion.a
-            href="#contact"
-            aria-label="Contact Me"
-            title="Contact Me"
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/10 text-emerald-300 backdrop-blur-md transition-all duration-300 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-white hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]"
+        {/* Mobile Hamburger Toggle */}
+        <div className="md:hidden flex items-center">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-xs hover:bg-slate-100"
           >
-            <Mail size={18} />
-          </motion.a>
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Drawer Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: 'easeInOut' }}
+            className="md:hidden border-b border-slate-200 bg-white px-6 py-4 shadow-lg"
+          >
+            <nav className="flex flex-col space-y-3">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id
+                return (
+                  <a
+                    key={item.id}
+                    href={`#${item.id}`}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`flex items-center justify-between py-2 text-sm font-bold uppercase tracking-wider border-b border-slate-100 last:border-none ${
+                      isActive ? 'text-blue-600' : 'text-slate-700 hover:text-slate-900'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && <span className="h-2 w-2 rounded-full bg-blue-600" />}
+                  </a>
+                )
+              })}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }
