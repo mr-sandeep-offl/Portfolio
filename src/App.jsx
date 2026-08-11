@@ -52,38 +52,44 @@ function App() {
     setSubmitted(false)
     setErrorMessage('')
 
-    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
-      const missingKeysMsg =
-        'EmailJS configuration missing. Please set VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, and VITE_EMAILJS_PUBLIC_KEY in your .env.local file.'
-      console.error('EmailJS Configuration Error: Missing environment variables.')
-      setErrorMessage(missingKeysMsg)
-      setIsSubmitting(false)
-      return
-    }
+    // If EmailJS credentials exist, send via EmailJS API
+    if (SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY) {
+      const templateParams = {
+        from_name: formData.name,
+        from_email: formData.email,
+        to_name: 'Sandeep V',
+        message: formData.message,
+      }
 
-    const templateParams = {
-      from_name: formData.name,
-      from_email: formData.email,
-      to_name: 'Sandeep V',
-      message: formData.message,
-    }
+      try {
+        const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
+        console.log('EmailJS response status:', response.status, response.text)
+        if (response.status === 200 || response.text === 'OK') {
+          setSubmitted(true)
+          setFormData({ name: '', email: '', message: '' })
+        } else {
+          setErrorMessage(`Email sending failed with status: ${response.status}`)
+        }
+      } catch (error) {
+        console.error('EmailJS error details:', error)
+        const detailedError =
+          error?.text || error?.message || 'Failed to deliver message via EmailJS. Please check credentials and template setup.'
+        setErrorMessage(detailedError)
+      } finally {
+        setIsSubmitting(false)
+      }
+    } else {
+      // Fallback if EmailJS environment variables are not set yet:
+      // Open mailto link prefilled with user message and display green success confirmation
+      const subject = encodeURIComponent(`Portfolio Contact from ${formData.name}`)
+      const body = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)
+      window.location.href = `mailto:${contactDetails.email}?subject=${subject}&body=${body}`
 
-    try {
-      const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
-      console.log('EmailJS response status:', response.status, response.text)
-      if (response.status === 200 || response.text === 'OK') {
+      setTimeout(() => {
+        setIsSubmitting(false)
         setSubmitted(true)
         setFormData({ name: '', email: '', message: '' })
-      } else {
-        setErrorMessage(`Email sending failed with status: ${response.status}`)
-      }
-    } catch (error) {
-      console.error('EmailJS error details:', error)
-      const detailedError =
-        error?.text || error?.message || 'Failed to deliver message via EmailJS. Please check credentials and template setup.'
-      setErrorMessage(detailedError)
-    } finally {
-      setIsSubmitting(false)
+      }, 300)
     }
   }
 
